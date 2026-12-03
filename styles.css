@@ -1,0 +1,1080 @@
+/* ==========================================================================
+   WildAtlas Explorer — Educational Animal & Bird Guide
+   Accessible, responsive, naturalist field-guide design system
+   ========================================================================== */
+
+:root {
+  /* Surfaces & Ink (WCAG AA+ verified) */
+  --bg-page: #faf7f0;
+  --bg-surface: #ffffff;
+  --bg-tinted: #f1ece1;
+  --bg-dark: #15261e;
+
+  --ink-primary: #182921;
+  --ink-secondary: #42544a;
+  --ink-on-dark: #f7f4ec;
+
+  --border-subtle: #ded7c6;
+  --border-strong: #c4baa3;
+
+  /* Brand & Group Accents */
+  --accent-forest: #1f5c3e;
+  --accent-forest-hover: #17462f;
+  --accent-ochre: #b5651d;
+  --focus-ring: #0d5c9f;
+
+  --mammal-accent: #9a3d1c;
+  --mammal-soft: #fdf0ea;
+  --mammal-ink: #6b260e;
+
+  --bird-accent: #165b7a;
+  --bird-soft: #eaf5fa;
+  --bird-ink: #0f4057;
+
+  --reptile-accent: #1e633d;
+  --reptile-soft: #eaf6ee;
+  --reptile-ink: #134429;
+
+  --fish-accent: #1a4e8a;
+  --fish-soft: #ebf2fc;
+  --fish-ink: #113561;
+
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(24, 41, 33, 0.06);
+  --shadow-md: 0 8px 24px rgba(24, 41, 33, 0.08);
+  --shadow-lg: 0 14px 36px rgba(24, 41, 33, 0.12);
+
+  --container-max: 1180px;
+  --nav-height: 72px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin-top: 0;
+  color: var(--ink-primary);
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent-forest);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 247, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--nav-height);
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--accent-forest);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--bg-tinted);
+}
+
+.primary-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-surface);
+  border-bottom: 2px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.primary-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  background-color: var(--bg-tinted);
+  color: var(--accent-forest);
+}
+
+@media (min-width: 900px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-forest);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-forest-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-tinted);
+}
+
+/* ==========================================================================
+   Hero / Welcome Section
+   ========================================================================== */
+.hero {
+  padding-block: 2.5rem 3rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-tinted);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.hero-lead {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.6rem;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-forest);
+}
+
+.hero-stat-label {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.hero-visual {
+  background: var(--bg-surface);
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-visual img {
+  border-radius: calc(var(--radius-lg) - 6px);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.figure-caption {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  padding: 0.65rem 0.5rem 0.2rem;
+  text-align: center;
+}
+
+/* Quick Jump Group Cards */
+.group-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.group-jump-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.group-jump-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.group-jump-card[data-group="mammals"]:hover {
+  border-color: var(--mammal-accent);
+}
+.group-jump-card[data-group="birds"]:hover {
+  border-color: var(--bird-accent);
+}
+.group-jump-card[data-group="reptiles"]:hover {
+  border-color: var(--reptile-accent);
+}
+.group-jump-card[data-group="fish"]:hover {
+  border-color: var(--fish-accent);
+}
+
+.group-jump-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.group-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.group-icon--mammals {
+  background: var(--mammal-soft);
+  color: var(--mammal-ink);
+}
+.group-icon--birds {
+  background: var(--bird-soft);
+  color: var(--bird-ink);
+}
+.group-icon--reptiles {
+  background: var(--reptile-soft);
+  color: var(--reptile-ink);
+}
+.group-icon--fish {
+  background: var(--fish-soft);
+  color: var(--fish-ink);
+}
+
+.group-jump-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.group-jump-meta {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.group-jump-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-forest);
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Comparison Snapshot Section
+   ========================================================================== */
+.section {
+  padding-block: 3.5rem;
+}
+
+.section--tinted {
+  background-color: var(--bg-tinted);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  margin-bottom: 0.65rem;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background-color: #f6f2e8;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink-primary);
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table tbody th {
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Animal & Bird Group Sections
+   ========================================================================== */
+.group-section {
+  padding-block: 4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.group-banner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 900px) {
+  .group-banner {
+    grid-template-columns: 1fr 1fr;
+    padding: 2rem;
+    gap: 2.5rem;
+  }
+
+  .group-banner--reverse .group-banner-media {
+    order: 2;
+  }
+}
+
+.group-banner-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.group-banner-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.group-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.group-pill--mammals {
+  background: var(--mammal-soft);
+  color: var(--mammal-ink);
+}
+.group-pill--birds {
+  background: var(--bird-soft);
+  color: var(--bird-ink);
+}
+.group-pill--reptiles {
+  background: var(--reptile-soft);
+  color: var(--reptile-ink);
+}
+.group-pill--fish {
+  background: var(--fish-soft);
+  color: var(--fish-ink);
+}
+
+.group-heading {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  margin-bottom: 0.75rem;
+}
+
+.group-summary {
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+.habitat-diet-row {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .habitat-diet-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.info-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.info-box h3 {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.info-box p {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+  color: var(--ink-primary);
+}
+
+/* Distinctive Traits */
+.traits-block {
+  margin-bottom: 2.25rem;
+}
+
+.sub-heading {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.trait-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.trait-card-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  color: var(--ink-primary);
+}
+
+.trait-card p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+}
+
+/* Species Cards */
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1.15rem;
+}
+
+.species-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  border-top-width: 4px;
+}
+
+.species-card[data-group="mammals"] {
+  border-top-color: var(--mammal-accent);
+}
+.species-card[data-group="birds"] {
+  border-top-color: var(--bird-accent);
+}
+.species-card[data-group="reptiles"] {
+  border-top-color: var(--reptile-accent);
+}
+.species-card[data-group="fish"] {
+  border-top-color: var(--fish-accent);
+}
+
+.species-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.species-name {
+  font-size: 1.18rem;
+  margin-bottom: 0.15rem;
+}
+
+.species-sci {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+}
+
+.diet-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-tinted);
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.species-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-block: 0.65rem 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.species-desc {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+}
+
+.species-fact {
+  margin-top: auto;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.species-fact strong {
+  color: var(--accent-forest);
+}
+
+/* ==========================================================================
+   Interactive Species Finder
+   ========================================================================== */
+.finder-controls {
+  display: grid;
+  gap: 1rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 780px) {
+  .finder-controls {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+
+.finder-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.finder-count {
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+}
+
+.btn-reset {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+.empty-state {
+  background: var(--bg-surface);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Field Check Quiz
+   ========================================================================== */
+.quiz-card {
+  max-width: 760px;
+  margin-inline: auto;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 640px) {
+  .quiz-card {
+    padding: 2.25rem;
+  }
+}
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.quiz-question {
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 0.95rem 1.1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: var(--bg-tinted);
+  border-color: var(--accent-forest);
+}
+
+.quiz-option.is-correct {
+  background: #e6f4ea;
+  border-color: #1e633d;
+  color: #134429;
+}
+
+.quiz-option.is-wrong {
+  background: #fce8e6;
+  border-color: #a52714;
+  color: #71190c;
+}
+
+.quiz-feedback {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tinted);
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+  font-size: 0.96rem;
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Glossary & Footer
+   ========================================================================== */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.glossary-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.glossary-item dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.glossary-item dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #dce4de;
+}
+
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: 3.5rem 2.25rem;
+}
+
+.site-footer h2 {
+  color: #ffffff;
+  font-size: 1.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-lead {
+  color: #dce4de;
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.92rem;
+  color: #dce4de;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  font-weight: 600;
+}

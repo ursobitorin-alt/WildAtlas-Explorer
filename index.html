@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WildAtlas Explorer — Animals &amp; Birds Field Guide</title>
+  <meta
+    name="description"
+    content="An interactive, age-friendly educational guide exploring mammals, birds, reptiles, and fish—their habitats, diets, distinctive traits, and real-world species."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4.5-3 7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 2.5 9 7 12Z"/>
+            <path d="M12 10v6"/>
+            <path d="M9.5 12.5 12 10l2.5 2.5"/>
+          </svg>
+        </span>
+        <span>WildAtlas Explorer</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#overview">Overview</a></li>
+          <li><a class="nav-link" href="#mammals">Mammals</a></li>
+          <li><a class="nav-link" href="#birds">Birds</a></li>
+          <li><a class="nav-link" href="#reptiles">Reptiles</a></li>
+          <li><a class="nav-link" href="#fish">Fish</a></li>
+          <li><a class="nav-link" href="#finder">Species Finder</a></li>
+          <li><a class="nav-link" href="#quiz">Field Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Welcome Section -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Illustrated Naturalist Guide • Ages 8–14+</span>
+            <h1 class="hero-title">Explore the Living World of Animals &amp; Birds</h1>
+            <p class="hero-lead">
+              From ocean trenches to mountain treetops, animals with backbones—called
+              <strong>vertebrates</strong>—have evolved remarkable ways to breathe, move, find food,
+              and raise their young. Pick a group below to discover what makes each one unique.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#mammals">Start Exploring Groups</a>
+              <a class="btn btn-secondary" href="#finder">Search &amp; Filter Species</a>
+            </div>
+            <div class="hero-stats" aria-label="Guide highlights">
+              <div class="hero-stat-item">
+                <span class="hero-stat-value">4 Major Groups</span>
+                <span class="hero-stat-label">Mammals, Birds, Reptiles &amp; Fish</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-value">16 Real Species</span>
+                <span class="hero-stat-label">Habitats, diets &amp; field facts</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-value">Interactive Tools</span>
+                <span class="hero-stat-label">Species Finder &amp; 5-Question Quiz</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-visual">
+            <img
+              src="images/hero-ecosystem.jpg"
+              alt="Panoramic naturalist illustration showing a golden eagle soaring over sunlit clouds, a red fox resting among forest ferns, and a green sea turtle swimming beside colorful coral reef fish."
+              width="1200"
+              height="750"
+            >
+            <figcaption class="figure-caption">
+              Sky, woodland, and sea: every habitat shapes the traits of the animals living there.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Quick-Jump Group Cards -->
+        <div class="group-nav-grid" aria-label="Jump to animal group">
+          <a class="group-jump-card" data-group="mammals" href="#mammals">
+            <div class="group-jump-top">
+              <span class="group-jump-title">Mammals</span>
+              <span class="group-icon group-icon--mammals" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
+                  <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="group-jump-meta">Warm-blooded • Fur or hair • Nurse young with milk</p>
+            <span class="group-jump-cta">Explore Mammals &rarr;</span>
+          </a>
+
+          <a class="group-jump-card" data-group="birds" href="#birds">
+            <div class="group-jump-top">
+              <span class="group-jump-title">Birds</span>
+              <span class="group-icon group-icon--birds" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/>
+                  <path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/>
+                </svg>
+              </span>
+            </div>
+            <p class="group-jump-meta">Feathers • Toothless beaks • Lightweight bones</p>
+            <span class="group-jump-cta">Explore Birds &rarr;</span>
+          </a>
+
+          <a class="group-jump-card" data-group="reptiles" href="#reptiles">
+            <div class="group-jump-top">
+              <span class="group-jump-title">Reptiles</span>
+              <span class="group-icon group-icon--reptiles" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a9 9 0 0 0-9 9c0 3 2 5 5 5h8c3 0 5-2 5-5a9 9 0 0 0-9-9Z"/>
+                  <path d="M7 17v3"/><path d="M17 17v3"/><path d="M8 10h8"/>
+                </svg>
+              </span>
+            </div>
+            <p class="group-jump-meta">Cold-blooded • Dry scales • Air-breathing lungs</p>
+            <span class="group-jump-cta">Explore Reptiles &rarr;</span>
+          </a>
+
+          <a class="group-jump-card" data-group="fish" href="#fish">
+            <div class="group-jump-top">
+              <span class="group-jump-title">Fish</span>
+              <span class="group-icon group-icon--fish" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/>
+                  <path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/>
+                  <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>
+                </svg>
+              </span>
+            </div>
+            <p class="group-jump-meta">Breathe with gills • Fins • Water-sensing lateral line</p>
+            <span class="group-jump-cta">Explore Fish &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- At-a-Glance Comparison Table -->
+    <section class="section section--tinted" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="compare-heading" class="section-title">How Do the Four Groups Compare?</h2>
+          <p class="section-subtitle">
+            Scientists group vertebrates by body features and how they regulate heat, breathe, and reproduce.
+          </p>
+        </div>
+
+        <div class="table-scroll" role="region" aria-label="Vertebrate group comparison table" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Mammals</th>
+                <th scope="col">Birds</th>
+                <th scope="col">Reptiles</th>
+                <th scope="col">Fish</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Body Covering</th>
+                <td>Hair or fur</td>
+                <td>Feathers (and scales on legs)</td>
+                <td>Dry scales or bony plates</td>
+                <td>Overlapping scales or tough skin</td>
+              </tr>
+              <tr>
+                <th scope="row">Body Heat</th>
+                <td>Warm-blooded (endothermic)</td>
+                <td>Warm-blooded (endothermic)</td>
+                <td>Cold-blooded (ectothermic)</td>
+                <td>Mostly cold-blooded (ectothermic)</td>
+              </tr>
+              <tr>
+                <th scope="row">Breathing</th>
+                <td>Lungs (even whales &amp; dolphins)</td>
+                <td>Lungs &amp; connected air sacs</td>
+                <td>Lungs</td>
+                <td>Gills extract oxygen from water</td>
+              </tr>
+              <tr>
+                <th scope="row">Young</th>
+                <td>Live birth (except monotremes); fed milk</td>
+                <td>Hard-shelled eggs</td>
+                <td>Usually leathery eggs on land</td>
+                <td>Mostly soft eggs in water (some live birth)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Mammals -->
+    <section id="mammals" class="group-section" aria-labelledby="mammals-heading">
+      <div class="container">
+        <div class="group-banner">
+          <div class="group-banner-media">
+            <img
+              src="images/mammals-banner.jpg"
+              alt="Educational illustration of three mammals: an African elephant walking through golden savanna grass, a red panda perched on a mossy branch, and a bottlenose dolphin leaping above coastal waves."
+              width="1000"
+              height="750"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <span class="group-pill group-pill--mammals">Group 1 • Class Mammalia</span>
+            <h2 id="mammals-heading" class="group-heading">Mammals: Warm-Blooded Explorers of Land, Sea &amp; Sky</h2>
+            <p class="group-summary">
+              Mammals thrive almost everywhere on Earth—from frozen oceans to tropical treetops. Whether as
+              tiny as a bumblebee bat or as massive as a blue whale, every mammal shares key traits that help
+              protect and nurture its young.
+            </p>
+            <div class="habitat-diet-row">
+              <div class="info-box">
+                <h3>Habitats</h3>
+                <p>Grasslands, temperate and tropical forests, deserts, mountains, polar ice, and open oceans.</p>
+              </div>
+              <div class="info-box">
+                <h3>Diets</h3>
+                <p>Plant-eating herbivores (elephants), meat-eating carnivores (dolphins, lions), and omnivores (bears, red pandas).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traits-block">
+          <h3 class="sub-heading">Distinctive Traits of Mammals</h3>
+          <div class="traits-grid">
+            <article class="trait-card">
+              <h4 class="trait-card-title">Hair or Fur</h4>
+              <p>Every mammal grows hair at some stage of life to trap warmth, shield skin, or act as sensitive whiskers.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Milk for Young</h4>
+              <p>Mother mammals produce nutrient-rich milk in mammary glands to feed newborns while they grow.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Warm-Blooded</h4>
+              <p>Mammals generate their own internal body heat, helping them stay active in cool nights or chilly climates.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Air-Breathing Lungs</h4>
+              <p>Even aquatic mammals like dolphins and seals must surface to breathe oxygen with lungs.</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Featured Mammal Species</h3>
+        <div id="mammals-species-grid" class="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Birds -->
+    <section id="birds" class="group-section" aria-labelledby="birds-heading">
+      <div class="container">
+        <div class="group-banner group-banner--reverse">
+          <div class="group-banner-media">
+            <img
+              src="images/birds-banner.jpg"
+              alt="Educational illustration of four birds: a barn owl perched on oak bark, a scarlet macaw on a tropical vine, a hovering hummingbird near orange flowers, and an emperor penguin standing on pale ice."
+              width="1000"
+              height="750"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <span class="group-pill group-pill--birds">Group 2 • Class Aves</span>
+            <h2 id="birds-heading" class="group-heading">Birds: Feathered Flyers, Divers &amp; Singers</h2>
+            <p class="group-summary">
+              With more than 10,000 species worldwide, birds bring song and motion to every continent.
+              While most birds take to the sky, some—like penguins and ostriches—traded flight for
+              speedy swimming or running.
+            </p>
+            <div class="habitat-diet-row">
+              <div class="info-box">
+                <h3>Habitats</h3>
+                <p>Rainforest canopies, grasslands, city parks, wetlands, coastal cliffs, and Antarctic sea ice.</p>
+              </div>
+              <div class="info-box">
+                <h3>Diets</h3>
+                <p>Shaped by their beaks: hooked bills tear meat, strong cones crack seeds, and needle bills sip nectar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traits-block">
+          <h3 class="sub-heading">Distinctive Traits of Birds</h3>
+          <div class="traits-grid">
+            <article class="trait-card">
+              <h4 class="trait-card-title">Feathers</h4>
+              <p>Birds are the only living animals with feathers—engineered for lift in flight, insulation, and dazzling display.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Toothless Beaks</h4>
+              <p>Instead of heavy jaws with teeth, birds have lightweight keratin beaks tailored to their favorite foods.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Hollow, Light Bones</h4>
+              <p>Many flying birds have air-filled bones crisscrossed with tiny struts, keeping skeletons strong yet ultra-light.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Hard-Shelled Eggs</h4>
+              <p>All birds lay calcium-rich eggs and sit on nests to keep embryos warm until they hatch.</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Featured Bird Species</h3>
+        <div id="birds-species-grid" class="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Reptiles -->
+    <section id="reptiles" class="group-section" aria-labelledby="reptiles-heading">
+      <div class="container">
+        <div class="group-banner">
+          <div class="group-banner-media">
+            <img
+              src="images/reptiles-banner.jpg"
+              alt="Educational illustration of four reptiles: a colorful chameleon clinging to a leafy branch, a patterned desert tortoise on sandstone, a basking green iguana on a sunlit rock, and a green sea turtle gliding through clear water."
+              width="1000"
+              height="750"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <span class="group-pill group-pill--reptiles">Group 3 • Class Reptilia</span>
+            <h2 id="reptiles-heading" class="group-heading">Reptiles: Scaly Sun-Baskers &amp; Ancient Survivors</h2>
+            <p class="group-summary">
+              Turtles, lizards, snakes, and crocodilians belong to an ancient lineage that dates back hundreds
+              of millions of years. Tough, watertight scales allow reptiles to thrive even in dry deserts where
+              water is scarce.
+            </p>
+            <div class="habitat-diet-row">
+              <div class="info-box">
+                <h3>Habitats</h3>
+                <p>Sun-baked deserts, tropical rainforests, freshwater marshes, grasslands, and warm coastal seas.</p>
+              </div>
+              <div class="info-box">
+                <h3>Diets</h3>
+                <p>Many lizards and snakes hunt insects or small prey, while tortoises and green iguanas munch leaves and fruit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traits-block">
+          <h3 class="sub-heading">Distinctive Traits of Reptiles</h3>
+          <div class="traits-grid">
+            <article class="trait-card">
+              <h4 class="trait-card-title">Dry, Protective Scales</h4>
+              <p>Unlike slimy amphibians, reptiles have dry keratin scales or sturdy scutes that lock in moisture.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Cold-Blooded (Ectothermic)</h4>
+              <p>Reptiles soak up morning sunlight to warm their muscles and slip into shade or burrows to cool down.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Breathe with Lungs</h4>
+              <p>From land tortoises to sea turtles, every reptile breathes air using lungs—even underwater divers surface for breath.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Leathery Land Eggs</h4>
+              <p>Most reptiles lay soft-shelled eggs in soil, sand, or nests on land (though a few snakes and lizards give live birth).</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Featured Reptile Species</h3>
+        <div id="reptiles-species-grid" class="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Fish -->
+    <section id="fish" class="group-section" aria-labelledby="fish-heading">
+      <div class="container">
+        <div class="group-banner group-banner--reverse">
+          <div class="group-banner-media">
+            <img
+              src="images/fish-banner.jpg"
+              alt="Educational illustration of four fish underwater: an orange clownfish beside a sea anemone, a gliding manta ray, a cobalt-blue tang, and a speckled rainbow trout in sunlit water."
+              width="1000"
+              height="750"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <span class="group-pill group-pill--fish">Group 4 • Aquatic Vertebrates</span>
+            <h2 id="fish-heading" class="group-heading">Fish: Gill-Breathing Masters of Water</h2>
+            <p class="group-summary">
+              Fish make up over half of all vertebrate species on Earth! Living in icy mountain streams,
+              sunlit coral reefs, and deep ocean trenches, fish come in astonishing shapes—from tiny reef
+              swimmers to wing-finned manta rays.
+            </p>
+            <div class="habitat-diet-row">
+              <div class="info-box">
+                <h3>Habitats</h3>
+                <p>Freshwater rivers, lakes, and ponds, plus saltwater coral reefs, kelp forests, and deep oceans.</p>
+              </div>
+              <div class="info-box">
+                <h3>Diets</h3>
+                <p>Algae grazers keep reefs clean, filter-feeders strain tiny plankton, and swift predators hunt smaller fish.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traits-block">
+          <h3 class="sub-heading">Distinctive Traits of Fish</h3>
+          <div class="traits-grid">
+            <article class="trait-card">
+              <h4 class="trait-card-title">Underwater Gills</h4>
+              <p>As water flows across feathery red gill arches, fish absorb dissolved oxygen directly into their blood.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Fins &amp; Streamlined Shapes</h4>
+              <p>Tail fins power forward motion while side and back fins steer, brake, and keep the fish balanced.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Protective Scales &amp; Slime</h4>
+              <p>Most bony fish wear overlapping scales coated in sleek mucus that reduces drag and blocks germs.</p>
+            </article>
+            <article class="trait-card">
+              <h4 class="trait-card-title">Lateral Line Sense</h4>
+              <p>A special line of sensory pores along each side lets fish feel ripples, currents, and nearby movement.</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Featured Fish Species</h3>
+        <div id="fish-species-grid" class="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Species Finder -->
+    <section id="finder" class="section section--tinted" aria-labelledby="finder-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="finder-heading" class="section-title">Interactive Species Finder</h2>
+          <p class="section-subtitle">
+            Compare creatures across all four groups! Search by keyword or filter by animal group, diet, and habitat.
+          </p>
+        </div>
+
+        <form class="finder-controls" onsubmit="return false;" aria-label="Filter featured species">
+          <div class="field-group">
+            <label for="finder-search">Search species or trait</label>
+            <input
+              id="finder-search"
+              class="field-input"
+              type="search"
+              placeholder="Try 'echolocation', 'coral', or 'owl'..."
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="finder-group">Animal Group</label>
+            <select id="finder-group" class="field-select">
+              <option value="all">All Groups</option>
+              <option value="mammals">Mammals</option>
+              <option value="birds">Birds</option>
+              <option value="reptiles">Reptiles</option>
+              <option value="fish">Fish</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="finder-diet">Diet</label>
+            <select id="finder-diet" class="field-select">
+              <option value="all">All Diets</option>
+              <option value="Herbivore">Herbivore (Plants)</option>
+              <option value="Carnivore">Carnivore (Meat)</option>
+              <option value="Omnivore">Omnivore (Both)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="finder-habitat">Habitat</label>
+            <select id="finder-habitat" class="field-select">
+              <option value="all">All Habitats</option>
+              <option value="Ocean & Reef">Ocean &amp; Reef</option>
+              <option value="Forest & Woodland">Forest &amp; Woodland</option>
+              <option value="Grasslands & Savanna">Grasslands &amp; Savanna</option>
+              <option value="Desert & Arid">Desert &amp; Arid</option>
+              <option value="Polar & Cold">Polar &amp; Cold</option>
+              <option value="Freshwater">Freshwater</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="finder-status-bar">
+          <p id="finder-count" class="finder-count" aria-live="polite">Showing 16 of 16 featured species</p>
+          <button id="finder-reset" class="btn btn-secondary btn-reset" type="button">Reset Filters</button>
+        </div>
+
+        <div id="finder-results" class="species-grid"></div>
+        <div id="finder-empty" class="empty-state" hidden>
+          <p>No featured species match all of those filters together. Try clearing one filter or clicking <strong>Reset Filters</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Check Quiz -->
+    <section id="quiz" class="section" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <h2 id="quiz-heading" class="section-title">Quick Field Check Quiz</h2>
+          <p class="section-subtitle">
+            Test what you discovered about mammals, birds, reptiles, and fish!
+          </p>
+        </div>
+
+        <div class="quiz-card" aria-live="polite">
+          <div class="quiz-progress">
+            <span id="quiz-progress-text">Question 1 of 5</span>
+            <span id="quiz-score-text">Score: 0</span>
+          </div>
+
+          <h3 id="quiz-question" class="quiz-question">Loading question...</h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+          <div class="quiz-actions">
+            <button id="quiz-next" class="btn btn-primary" type="button" hidden>Next Question</button>
+            <button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Educational Glossary & Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <h2>Quick Field Glossary</h2>
+      <p class="footer-lead">
+        Handy science words to remember as you explore wildlife in books, parks, or your own backyard.
+      </p>
+
+      <dl class="glossary-grid">
+        <div class="glossary-item">
+          <dt>Vertebrate</dt>
+          <dd>An animal with an internal backbone or spinal column, including mammals, birds, reptiles, amphibians, and fish.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Endothermic (Warm-blooded)</dt>
+          <dd>Animals like mammals and birds that produce their own steady body heat internally.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Ectothermic (Cold-blooded)</dt>
+          <dd>Animals like most reptiles and fish whose body temperature changes with the surrounding air or water.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Habitat</dt>
+          <dd>The natural home where a species finds food, water, shelter, and space to survive.</dd>
+        </div>
+      </dl>
+
+      <div class="footer-bottom">
+        <span>WildAtlas Explorer — Educational Field Guide for Curious Learners</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
